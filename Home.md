@@ -10,8 +10,10 @@
 %匹配0或任意数量的字符
 _下划线代表一个字符，例如'_____y'表示第六个字符为y的用户名
 
-**Exercise**
+**Exercise:**
+
 地址包含'TRIAL' or 'AVENUE'
+
 `SELECT *`
 `FROM customers`
 `WHERE address LIKE '%TRAIL' OR 'AVENUE';`
