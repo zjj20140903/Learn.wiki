@@ -58,3 +58,10 @@ FROM order_items
 LIMIT 3,3;
 
 **## 连接JOIN**
+
+将两个表的数据依据键值连接，优势在于当一个表中的信息更改时，只需更改当前表的信息即可。
+并且当两个表含有相同列的时候，需要加上限定进行获取指定数据
+当表进行多次重复使用，可以用别名进行简化 AS可以省略
+SELECT o.customer_id,c.customer_id,first_name
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
