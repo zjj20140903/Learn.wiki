@@ -65,3 +65,22 @@ LIMIT 3,3;
 SELECT o.customer_id,c.customer_id,first_name
 FROM orders o
 JOIN customers c ON o.customer_id = c.customer_id
+
+**自连接** 
+
+两张表通过从属关系id找到对应的关系总表（员工和经理都属于雇佣关系，在一张表中，通过自连接得到员工对应经理的详细信息）
+
+`SELECT e.employee_id,e.first_name,e.last_name,e.salary,m.employee_id`
+`FROM sql_hr.employees e`
+`JOIN sql_hr.employees m`
+	`ON e.reports_to = m.employee_id`
+注意：自连接同一个表进行不同的别名，并且搜索的结果需要前缀限定
+
+**连接多个表**
+
+`SELECT o.order_id, o.order_date, c.first_name, c.last_name, os.name`
+`FROM orders o`
+`JOIN customers c`
+	`ON o.customer_id = c.customer_id`
+`JOIN order_statuses os`
+	`ON o.status = os.order_status_id`
