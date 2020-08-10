@@ -59,6 +59,7 @@ LIMIT 3,3;
 
 **## 连接JOIN**
 
+通常省略前面的（INNER）
 将两个表的数据依据键值连接，优势在于当一个表中的信息更改时，只需更改当前表的信息即可。
 并且当两个表含有相同列的时候，需要加上限定进行获取指定数据
 当表进行多次重复使用，可以用别名进行简化 AS可以省略
@@ -84,3 +85,17 @@ JOIN customers c ON o.customer_id = c.customer_id
 	`ON o.customer_id = c.customer_id`
 `JOIN order_statuses os`
 	`ON o.status = os.order_status_id`
+
+隐式连接
+
+`SELECT o.order_id, o.order_date, c.first_name, c.last_name, os.name`
+`FROM orders o,customers c`
+`WHERE o.customer_id = c.customer_id`
+注意，如果忘记使用where语句，将会进行交叉连接，所以最好用显示连接
+
+外连接
+
+当两个表进行内连接的时候，不符合连接条件的记录将不会被显示出来，有时候我们需要全部的数据，只是把一边符合条件的数据附加上去，使用外连接。
+外连接分为：左连接和右连接。LEFT JOIN 、 RIGHT JOIN
+
+
